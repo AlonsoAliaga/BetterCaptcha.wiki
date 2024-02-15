@@ -14,6 +14,8 @@ BetterCaptchaAPI can be used to make some checks easily.
 + Returns whether or not the player is cached. (Means if the player can join again without requiring captcha)
 ### `boolean isCached(UUID uuid)`
 + Returns whether or not the player uuid is cached. (Means if the player with that uuid can join again without requiring captcha)
+### `ModeType getModeType()`
++ Returns the mode type of the server. FIRST_JOIN, NORMAL or NONE.
 
 ### Available events
 ### `StartCaptchaEvent`
