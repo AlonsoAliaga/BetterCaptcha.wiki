@@ -216,7 +216,242 @@ Captchas: #You already have this, this is one for the whole captchas.yml file. D
           - "%player_name%%player_name%7" #This will require player to type: AlonsoAliagaAlonsoAliaga7
 ```
 ### Unscramble 💠
+This type selects a random question from the provided ones and requests the player to reply with one of the correct answers.
+> ⚠️ This type scrambles one of the provided words and requests player to unscramble it.
 
+Example of unscramble type captcha:
+```yaml
+Captchas: #You already have this, this is one for the whole captchas.yml file. Don't copy.
+  chat-unscramble-identifier: #This is a unique id for this captcha. Can be anything (letters and dashes)
+    Enabled: true
+    Style: "CHAT"
+    Type: "UNSCRAMBLE"
+    Questions: #Add as many questions you want here.
+      materials-question: #You can use any identifier here, but needs to be unique.
+        Words:
+        - "EYE OF ENDER"
+        - "OBSIDIAN"
+        - "BEDROCK"
+        - "IRON INGOT"
+        - "GOLD INGOT"
+        - "DIAMOND ORE"
+        Question:
+          - " "
+          - "  &7&oIn order to access our server. Order the next word:"
+          - "                        &e&l{SCRAMBLED}"
+          - " "
+      mobs-question: #You can use any identifier here, but needs to be unique.
+        Words:
+        - "ZOMBIE"
+        - "ENDERMAN"
+        - "SILVERFISH"
+        - "PHANTOM"
+        - "GIANT"
+        - "WARDEN"
+        - "CHICKEN"
+        - "SKELETON"
+        - "ENDERDRAGON"
+        Question:
+          - " "
+          - "  &7&oIn order to access our server. Order the next word:"
+          - "                        &e&l{SCRAMBLED}"
+          - " "
+```
+### Sequence 💠
+This type selects a random question from the provided ones and requests the player to reply with one of the correct answers.
+> ⚠️ This type creates a sequence with the provided operations.
+
+**How it works?**
+1) Plugin selects a random operation from `Operations` (Available ones: `+`, `-` and `*`).
+2) Plugin selects a number and applies operation N times.
+3) Plugin hides one of the numbers and sends the rest to the player.
+3) Plugin requests the correct answer to the player.
+
+**Question:** 2, 5, __, 11, 14\
+**Answer:** 8\
+**Reason:** 2+3=5, 5+3=8, 8+3=11, 11+3=14 (Missing number is 8)
+
+Example of sequence type captcha:
+```yaml
+Captchas: #You already have this, this is one for the whole captchas.yml file. Don't copy.
+  chat-sequence-identifier: #This is a unique id for this captcha. Can be anything (letters and dashes)
+    Enabled: true
+    Style: "CHAT"
+    Type: "SEQUENCE"
+    Questions: #Add as many questions you want here.
+      all-operations-question: #You can use any identifier here, but needs to be unique.
+        Sequence-length: 5
+        Operations:
+          - "*"
+          - "-"
+          - "+"
+        Question:
+          - " "
+          - "  &7&oIn order to access our server. Complete the sequence:"
+          - "                        &e&l{SEQUENCE}"
+          - " "
+      addition-and-subtraction-question: #You can use any identifier here, but needs to be unique.
+        Sequence-length: 6
+        Operations:
+          - "-"
+          - "+"
+        Question:
+          - " "
+          - "  &7&oIn order to access our server. Complete the sequence:"
+          - "                        &e&l{SEQUENCE}"
+          - " "
+```
+### Reverse message 💠
+This type selects a random question from the provided ones and requests the player to reply with one of the correct answers.
+> ⚠️ This type creates a string that is the reversed version of a string.
+
+**How it works?**
+1) Plugin selects a random string from the provided list.
+2) Plugin scrambles the string.
+3) Plugin sends the result to the player.
+3) Plugin requests the correct answer to the player.
+
+**Selected string:** EMERALD ORE\
+**Question:** ERO DLAREME\
+**Correct answer:** EMERALD ORE
+
+Example of reverse message type captcha:
+```yaml
+Captchas: #You already have this, this is one for the whole captchas.yml file. Don't copy.
+  chat-reverse-message-identifier: #This is a unique id for this captcha. Can be anything (letters and dashes)
+    Enabled: true
+    Style: "CHAT"
+    Type: "REVERSE_MESSAGE"
+    Questions: #Add as many questions you want here.
+      materials-question: #You can use any identifier here, but needs to be unique.
+        Messages:
+          - "DIAMOND ORE"
+          - "EMERALD ORE"
+          - "ROTTEN FLESH"
+          - "EYE OF ENDER"
+          - "OBSIDIAN"
+          - "BOOK AND QUILL"
+          - "ENDERPEARL"
+          - "COPPER INGOT"
+        Question:
+          - " "
+          - "  &7&oIn order to access our server. Reverse this message:"
+          - "                        &e&l{MESSAGE}"
+          - " "
+      mobs-question: #You can use any identifier here, but needs to be unique.
+        Messages:
+          - "SKELETON"
+          - "ZOMBIE"
+          - "VILLAGER"
+          - "IRONGOLEM"
+          - "ENDERDRAGON"
+          - "ENDERMITE"
+          - "WARDEN"
+          - "WITHER SKELETON"
+        Question:
+          - " "
+          - "  &7&oIn order to access our server. Reverse this message:"
+          - "                        &e&l{MESSAGE}"
+          - " "
+```
+### Count length 💠
+This type selects a random question from the provided ones and requests the player to reply with one of the correct answers.
+> ⚠️ This type creates selects a string and request the player to count it.
+
+**How it works?**
+1) Plugin selects a random string from the provided list.
+2) Plugin counts the string.
+3) Plugin requests the correct answer to the player.
+
+**Selected string:** BOOK AND QUILL\
+**Correct answer:** 14
+
+Example of count length type captcha:
+```yaml
+Captchas: #You already have this, this is one for the whole captchas.yml file. Don't copy.
+  chat-count-length-identifier: #This is a unique id for this captcha. Can be anything (letters and dashes)
+    Enabled: true
+    Style: "CHAT"
+    Type: "COUNT_LENGTH"
+    Questions: #Add as many questions you want here.
+      materials-question: #You can use any identifier here, but needs to be unique.
+        Words:
+          - "DIAMOND ORE"
+          - "EMERALD ORE"
+          - "ROTTEN FLESH"
+          - "EYE OF ENDER"
+          - "OBSIDIAN"
+          - "BOOK AND QUILL"
+          - "ENDERPEARL"
+          - "COPPER INGOT"
+          - "%player_name%"
+        Question:
+          - " "
+          - "  &7&oIn order to access our server. Count the letters:"
+          - "                      &e&l{MESSAGE}"
+          - " "
+      mobs-question: #You can use any identifier here, but needs to be unique.
+        Words:
+          - "SKELETON"
+          - "ZOMBIE"
+          - "VILLAGER"
+          - "IRONGOLEM"
+          - "ENDERDRAGON"
+          - "ENDERMITE"
+          - "WARDEN"
+          - "WITHER SKELETON"
+          - "%player_name%"
+        Question:
+          - " "
+          - "  &7&oIn order to access our server. Count the letters:"
+          - "                      &e&l{MESSAGE}"
+          - " "
+```
+### Order numbers 💠
+This type selects a random question from the provided ones and requests the player to reply with one of the correct answers.
+> ⚠️ This type creates selects a string and request the player to count it.
+
+**How it works?**
+1) Plugin selects a random string from the provided list.
+2) Plugin counts the string.
+3) Plugin requests the correct answer to the player.
+
+**Selected string:** BOOK AND QUILL\
+**Correct answer:** 14
+
+Example of order numbers type captcha:
+```yaml
+Captchas: #You already have this, this is one for the whole captchas.yml file. Don't copy.
+  chat-order-numbers-identifier: #This is a unique id for this captcha. Can be anything (letters and dashes)
+    Enabled: true
+    Style: "CHAT"
+    Type: "ORDER_NUMBERS"
+    Questions: #Add as many questions you want here.
+      increase-order-question: #You can use any identifier here, but needs to be unique.
+        Length: 5
+        Increasing-order: true
+        Question:
+          - " "
+          - " "
+          - " "
+          - " "
+          - "  &7&oIn order to access our server. Arrange the numbers in"
+          - "                  &7&oincreasing order:"
+          - " "
+          - "                &e&l{NUMBERS}"
+          - " "
+          - " "
+      decrease-order-question: #You can use any identifier here, but needs to be unique.
+        Length: 5
+        Increasing-order: false
+        Question:
+          - " "
+          - "  &7&oIn order to access our server. Arrange the numbers in"
+          - "                  &7&odecreasing order:"
+          - " "
+          - "                &e&l{NUMBERS}"
+          - " "
+```
 
 
 
