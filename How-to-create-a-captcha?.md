@@ -448,49 +448,207 @@ Captchas: #You already have this, this is one for the whole captchas.yml file. D
           - "                &e&l{NUMBERS}"
           - " "
 ```
-### Order numbers 💠
+### Order letters 💠
 This type selects a random question from the provided ones and requests the player to reply with one of the correct answers.
-> ⚠️ This type creates a sequence of random numbers that needs to be ordered by player.
+> ⚠️ This type creates a sequence of random letters that needs to be ordered by player from A to Z or Z to A.
+
+**How it works?**
+1) Plugin creates a sequence of N random letters.
+2) Plugin requests the player to order it. (From A-Z or Z-A)
+
+**Selected string:** D, L, B, P, R\
+**Correct answer:** B, D, L, P, R (Supports separated by ` `, `, `, ` , ` and without space)
+
+Example of order letters type captcha:
+```yaml
+Captchas: #You already have this, this is one for the whole captchas.yml file. Don't copy.
+  chat-order-letters-identifier: #This is a unique id for this captcha. Can be anything (letters and dashes)
+    Enabled: true
+    Style: "CHAT"
+    Type: "ORDER_LETTERS"
+    Questions: #Add as many questions you want here.
+      a-to-z-question: #You can use any identifier here, but needs to be unique.
+        Min-letters: 2
+        Max-letters: 4
+        From-a-to-z: true
+        Question:
+          - " "
+          - "  &7&oIn order to access our server. Order the next sequence"
+          - "                  &7&oin order from A to Z."
+          - " "
+          - "                    &e&l{LETTERS}"
+          - " "
+      z-to-a-question: #You can use any identifier here, but needs to be unique.
+        Min-letters: 2
+        Max-letters: 4
+        From-a-to-z: false
+        Question:
+          - " "
+          - "  &7&oIn order to access our server. Order the next sequence"
+          - "                  &7&oin order from Z to A."
+          - " "
+          - "                    &e&l{LETTERS}"
+          - " "
+```
+### Match pattern 💠
+This type selects a random question from the provided ones and requests the player to reply with one of the correct answers.
+> ⚠️ This type creates a random pattern with the provided characters for the player to guess.
+
+**How it works?**
+1) Plugin creates a pattern of N random characters.
+2) Plugin repeats the pattern to confuse the player.
+2) Plugin requests the player to find the pattern.
+
+**Available characters:** # $ % & * ¿ ? @\
+**Random pattern:** `$#*?$`\
+**Send to player:** `$#*?$$#*?$$#*?$$#*?$`\
+**Correct answer:** `$#*?$`
+
+Example of match pattern type captcha:
+```yaml
+Captchas: #You already have this, this is one for the whole captchas.yml file. Don't copy.
+  chat-match-pattern-identifier: #This is a unique id for this captcha. Can be anything (letters and dashes)
+    Enabled: true
+    Style: "CHAT"
+    Type: "MATCH_PATTERN"
+    Questions: #Add as many questions you want here.
+      symbols-question: #You can use any identifier here, but needs to be unique.
+        Characters:
+          - "#"
+          - "$"
+          - "%"
+          - "&"
+          - "*"
+          - "¿"
+          - "?"
+          - "@"
+        Min-length: 2
+        Max-length: 5
+        Min-sample-length: 3
+        Max-sample-length: 5
+        Question:
+          - " "
+          - "  &7&oIn order to access our server. Continue the pattern:"
+          - " "
+          - "              &e&l{PATTERN}"
+          - " "
+      letters-question: #You can use any identifier here, but needs to be unique.
+        Characters:
+          - "A"
+          - "B"
+          - "C"
+          - "D"
+          - "E"
+          - "F"
+          - "G"
+          - "X"
+          - "Y"
+          - "Z"
+        Min-length: 2
+        Max-length: 5
+        Min-sample-length: 3
+        Max-sample-length: 5
+        Question:
+          - " "
+          - "  &7&oIn order to access our server. Continue the pattern:"
+          - " "
+          - "              &e&l{PATTERN}"
+          - " "
+```
+### Sum digits 💠
+This type selects a random question from the provided ones and requests the player to reply with one of the correct answers.
+> ⚠️ This type creates a random sequence of numbers and request the sum of all digits. (Digits, NOT numbers)
 
 **How it works?**
 1) Plugin creates a sequence of N random numbers.
-2) Plugin requests the player to order it. (Increasing or decreasing order)
+2) Plugin sums all digits in the numbers.
+2) Plugin requests the player the correct answer.
 
-**Selected string:** 5, 23, 40, 32, 11\
-**Correct answer:** 5, 11, 23, 32, 40 (Supports separated by ` `, `, `, ` , ` and without space)
+**Random numbers** 3, 7, 10, 5\
+**Calculated sum:** 3 + 7 = 10 + (1+0) = 11 + 5 = 16\
+**Send to player:** `3, 7, 10, 5`\
+**Correct answer:** `16`
 
-Example of order numbers type captcha:
+Example of sum digits type captcha:
 ```yaml
 Captchas: #You already have this, this is one for the whole captchas.yml file. Don't copy.
-  chat-order-numbers-identifier: #This is a unique id for this captcha. Can be anything (letters and dashes)
+  chat-sum-digits-identifier: #This is a unique id for this captcha. Can be anything (letters and dashes)
     Enabled: true
     Style: "CHAT"
-    Type: "ORDER_NUMBERS"
+    Type: "SUM_DIGITS"
     Questions: #Add as many questions you want here.
-      increase-order-question: #You can use any identifier here, but needs to be unique.
-        Length: 5
-        Increasing-order: true
+      symbols-question: #You can use any identifier here, but needs to be unique.
+        Min-numbers: 2
+        Max-numbers: 4
+        Min-number-length: 1
+        Max-number-length: 2
         Question:
           - " "
-          - "  &7&oIn order to access our server. Arrange the numbers in"
-          - "                  &7&oincreasing order:"
+          - "  &7&oIn order to access our server. Answer the request:"
           - " "
-          - "                &e&l{NUMBERS}"
-          - " "
-          - " "
-      decrease-order-question: #You can use any identifier here, but needs to be unique.
-        Length: 5
-        Increasing-order: false
-        Question:
-          - " "
-          - "  &7&oIn order to access our server. Arrange the numbers in"
-          - "                  &7&odecreasing order:"
-          - " "
+          - "             &eSum all digits provided below."
           - "                &e&l{NUMBERS}"
           - " "
 ```
+### Count letters 💠
+This type selects a random question from the provided ones and requests the player to reply with one of the correct answers.
+> ⚠️ This type selects a random word from the ones provided and request the amount of times a letter is repeated.
 
+**How it works?**
+1) Plugin selects a random word from the ones provided.
+2) Plugin counts the letters and the times they are repeated.
+3) Plugin tells the player which letter to count.
+4) Plugin requests the player the correct answer.
 
+**Selected word** EYE OF ENDER\
+**Selected character:** E\
+**Times it's repeated:** 4\
+**Correct answer:** `4`
 
+Example of count letters type captcha:
+```yaml
+Captchas: #You already have this, this is one for the whole captchas.yml file. Don't copy.
+  chat-count-letters-identifier: #This is a unique id for this captcha. Can be anything (letters and dashes)
+    Enabled: true
+    Style: "CHAT"
+    Type: "COUNT_LETTERS"
+    Questions: #Add as many questions you want here.
+      materials-question: #You can use any identifier here, but needs to be unique.
+        Words:
+          - "DIAMOND ORE"
+          - "EMERALD ORE"
+          - "ROTTEN FLESH"
+          - "EYE OF ENDER"
+          - "OBSIDIAN"
+          - "BOOK AND QUILL"
+          - "ENDERPEARL"
+          - "COPPER INGOT"
+          - "%player_name%"
+        Question:
+          - " "
+          - "  &7&oIn order to access our server. Count how many times"
+          - "          &7&othe letter &e{LETTER} &7&ois repeated:"
+          - " "
+          - "                      &e&l{MESSAGE}"
+          - " "
+      mobs-question: #You can use any identifier here, but needs to be unique.
+        Words:
+          - "SKELETON"
+          - "ZOMBIE"
+          - "VILLAGER"
+          - "IRONGOLEM"
+          - "ENDERDRAGON"
+          - "ENDERMITE"
+          - "WARDEN"
+          - "WITHER SKELETON"
+          - "%player_name%"
+        Question:
+          - " "
+          - "  &7&oIn order to access our server. Count how many times"
+          - "          &7&othe letter &e{LETTER} &7&ois repeated:"
+          - " "
+          - "                      &e&l{MESSAGE}"
+          - " "
+```
 
 
