@@ -409,15 +409,14 @@ Captchas: #You already have this, this is one for the whole captchas.yml file. D
 ```
 ### Order numbers 💠
 This type selects a random question from the provided ones and requests the player to reply with one of the correct answers.
-> ⚠️ This type creates selects a string and request the player to count it.
+> ⚠️ This type creates a sequence of random numbers that needs to be ordered by player.
 
 **How it works?**
-1) Plugin selects a random string from the provided list.
-2) Plugin counts the string.
-3) Plugin requests the correct answer to the player.
+1) Plugin creates a sequence of N random numbers.
+2) Plugin requests the player to order it. (Increasing or decreasing order)
 
-**Selected string:** BOOK AND QUILL\
-**Correct answer:** 14
+**Selected string:** 5, 23, 40, 32, 11\
+**Correct answer:** 5, 11, 23, 32, 40 (Supports separated by ` `, `, `, ` , ` and without space)
 
 Example of order numbers type captcha:
 ```yaml
@@ -432,8 +431,46 @@ Captchas: #You already have this, this is one for the whole captchas.yml file. D
         Increasing-order: true
         Question:
           - " "
+          - "  &7&oIn order to access our server. Arrange the numbers in"
+          - "                  &7&oincreasing order:"
+          - " "
+          - "                &e&l{NUMBERS}"
           - " "
           - " "
+      decrease-order-question: #You can use any identifier here, but needs to be unique.
+        Length: 5
+        Increasing-order: false
+        Question:
+          - " "
+          - "  &7&oIn order to access our server. Arrange the numbers in"
+          - "                  &7&odecreasing order:"
+          - " "
+          - "                &e&l{NUMBERS}"
+          - " "
+```
+### Order numbers 💠
+This type selects a random question from the provided ones and requests the player to reply with one of the correct answers.
+> ⚠️ This type creates a sequence of random numbers that needs to be ordered by player.
+
+**How it works?**
+1) Plugin creates a sequence of N random numbers.
+2) Plugin requests the player to order it. (Increasing or decreasing order)
+
+**Selected string:** 5, 23, 40, 32, 11\
+**Correct answer:** 5, 11, 23, 32, 40 (Supports separated by ` `, `, `, ` , ` and without space)
+
+Example of order numbers type captcha:
+```yaml
+Captchas: #You already have this, this is one for the whole captchas.yml file. Don't copy.
+  chat-order-numbers-identifier: #This is a unique id for this captcha. Can be anything (letters and dashes)
+    Enabled: true
+    Style: "CHAT"
+    Type: "ORDER_NUMBERS"
+    Questions: #Add as many questions you want here.
+      increase-order-question: #You can use any identifier here, but needs to be unique.
+        Length: 5
+        Increasing-order: true
+        Question:
           - " "
           - "  &7&oIn order to access our server. Arrange the numbers in"
           - "                  &7&oincreasing order:"
