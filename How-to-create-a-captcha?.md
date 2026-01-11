@@ -564,7 +564,7 @@ This type selects a random question from the provided ones and requests the play
 2) Plugin sums all digits in the numbers.
 2) Plugin requests the player the correct answer.
 
-**Random numbers** 3, 7, 10, 5\
+**Random numbers:** 3, 7, 10, 5\
 **Calculated sum:** 3 + 7 = 10 + (1+0) = 11 + 5 = 16\
 **Send to player:** `3, 7, 10, 5`\
 **Correct answer:** `16`
@@ -600,7 +600,7 @@ This type selects a random question from the provided ones and requests the play
 3) Plugin tells the player which letter to count.
 4) Plugin requests the player the correct answer.
 
-**Selected word** EYE OF ENDER\
+**Selected word:** EYE OF ENDER\
 **Selected character:** E\
 **Times it's repeated:** 4\
 **Correct answer:** `4`
@@ -650,7 +650,6 @@ Captchas: #You already have this, this is one for the whole captchas.yml file. D
           - "                      &e&l{MESSAGE}"
           - " "
 ```
-
 ### Select number 💠
 This type selects a random question from the provided ones and requests the player to reply with one of the correct answers.
 > ⚠️ This type creates a sequence of random numbers and requests the correct answer based on the number type required.
@@ -663,11 +662,11 @@ This type selects a random question from the provided ones and requests the play
 3) Plugin tells the player the sequence and what to search.
 4) Plugin requests the player the correct answer.
 
-**Selected number type** HIGHEST\
+**Selected number type:** HIGHEST\
 **Numbers:** 12, 56, 25, 34, 5\
 **Correct answer:** `56`
 
-**Selected number type** EVEN\
+**Selected number type:** EVEN\
 **Numbers:** 23, 55, 13, 38, 3\
 **Correct answer:** `38`
 
@@ -716,3 +715,166 @@ Captchas: #You already have this, this is one for the whole captchas.yml file. D
           - "                &e&l{SEQUENCE}"
           - " "
 ```
+### Type without 💠
+This type selects a random question from the provided ones and requests the player to reply with one of the correct answers.
+> ⚠️ This type selects a random string from the ones provided and requests the player to type it again but removing a letter.
+
+**How it works?**
+1) Plugin selects a word.
+2) Plugin selects a letter to remove.
+3) Plugin tells the player the word and what to remove.
+4) Plugin requests the player the correct answer.
+
+**Selected word:** `COPPER INGOT`\
+**Letter:** `O`\
+**Correct answer:** `CPPER INGT`
+
+Example of type without type captcha:
+```yaml
+Captchas: #You already have this, this is one for the whole captchas.yml file. Don't copy.
+  chat-type-without-identifier: #This is a unique id for this captcha. Can be anything (letters and dashes)
+    Enabled: true
+    Style: "CHAT"
+    Type: "TYPE_WITHOUT"
+    Questions: #Add as many questions you want here.
+      materials-question: #You can use any identifier here, but needs to be unique.
+        Words:
+          - "DIAMOND ORE"
+          - "EMERALD ORE"
+          - "ROTTEN FLESH"
+          - "EYE OF ENDER"
+          - "OBSIDIAN"
+          - "BOOK AND QUILL"
+          - "ENDERPEARL"
+          - "COPPER INGOT"
+          - "%player_name%"
+        Question:
+          - " "
+          - "  &7&oIn order to access our server. Type the message"
+          - "           &7&obut removing letter &e{LETTER}&7&o:"
+          - " "
+          - "                &e&l{MESSAGE}"
+          - " "
+      mobs-question: #You can use any identifier here, but needs to be unique.
+        Words:
+          - "SKELETON"
+          - "ZOMBIE"
+          - "VILLAGER"
+          - "IRONGOLEM"
+          - "ENDERDRAGON"
+          - "ENDERMITE"
+          - "WARDEN"
+          - "WITHER SKELETON"
+          - "%player_name%"
+        Question:
+          - " "
+          - "  &7&oIn order to access our server. Type the message"
+          - "           &7&obut removing letter &e{LETTER}&7&o:"
+          - " "
+          - "                &e&l{MESSAGE}"
+          - " "
+```
+### Type numbers 💠
+This type selects a random question from the provided ones and requests the player to reply with one of the correct answers.
+> ⚠️ This type selects numbers (names) to make a sequence and requests the player to type them as numbers.
+
+**How it works?**
+1) Plugin selects numbers to make a sequence.
+2) Plugin tells the player the sequence.
+3) Plugin requests the player the correct answer.
+
+**Selected numbers:** `Five Two Eight Nine Zero`\
+**Correct answer:** `5 2 8 9 0`
+
+Example of type numbers type captcha:
+```yaml
+Captchas: #You already have this, this is one for the whole captchas.yml file. Don't copy.
+  chat-type-numbers-identifier: #This is a unique id for this captcha. Can be anything (letters and dashes)
+    Enabled: true
+    Style: "CHAT"
+    Type: "TYPE_NUMBERS"
+    Questions: #Add as many questions you want here.
+      numbers-question: #You can use any identifier here, but needs to be unique.
+        Min-numbers: 3
+        Max-numbers: 5
+        Allow-repetition: true #If set to false, and numbers amount is greater than numbers list, it will allow repetitions.
+        Numbers:
+          - "Zero=0"
+          - "One=1"
+          - "Two=2"
+          - "Three=3"
+          - "Four=4"
+          - "Five=5"
+          - "Six=6"
+          - "Seven=7"
+          - "Eight=8"
+          - "Nine=9"
+        Question:
+          - " "
+          - "  &7&oIn order to access our server. Type the numbers:"
+          - " "
+          - "             &e&l{SEQUENCE}"
+          - " "
+```
+### Number comparison 💠
+This type selects a random question from the provided ones and requests the player to reply with one of the correct answers.
+> ⚠️ This type selects numbers two random number and requests the player to type the correct symbol.
+
+**How it works?**
+1) Plugin selects two random numbers.
+2) Plugin tells the player the statement.
+3) Plugin requests the player the correct symbol.
+
+**Selected numbers:** `56 __ 25`\
+**Correct answer:** `>`
+
+**Selected numbers:** `87 __ 87`\
+**Correct answer:** `=`
+
+Example of number comparison type captcha:
+```yaml
+Captchas: #You already have this, this is one for the whole captchas.yml file. Don't copy.
+  chat-number-comparison-identifier: #This is a unique id for this captcha. Can be anything (letters and dashes)
+    Enabled: true
+    Style: "CHAT"
+    Type: "NUMBER_COMPARISON"
+    Questions: #Add as many questions you want here.
+      sequence-question: #You can use any identifier here, but needs to be unique.
+        Question:
+          - " "
+          - "  &7&oIn order to access our server. Complete the comparison"
+          - "       &7&owith greater than, lower than or equal symbol:"
+          - " "
+          - "             &e&l{COMPARISON}"
+          - " "
+```
+### Complete math 💠
+This type selects a random question from the provided ones and requests the player to reply with one of the correct answers.
+> ⚠️ This type selects numbers two random number and requests the player to type the correct symbol.
+
+**How it works?**
+1) Plugin selects two random numbers.
+2) Plugin tells the player the statement.
+3) Plugin requests the player the correct symbol.
+
+**Selected numbers:** `56 __ 25`\
+**Correct answer:** `>`
+
+**Selected numbers:** `87 __ 87`\
+**Correct answer:** `=`
+
+Example of number comparison type captcha:
+```yaml
+Captchas: #You already have this, this is one for the whole captchas.yml file. Don't copy.
+  chat-number-comparison-identifier: #This is a unique id for this captcha. Can be anything (letters and dashes)
+    Enabled: true
+    Style: "CHAT"
+    Type: "COMPLETE_MATH"
+    Questions: #Add as many questions you want here.
+      sequence-question: #You can use any identifier here, but needs to be unique.
+        Question:
+          - " "
+          - "  &7&oIn order to access our server. Complete the comparison"
+          - "       &7&owith greater than, lower than or equal symbol:"
+          - " "
+
