@@ -112,6 +112,113 @@ The next example describes all options available:
     - "NETHERITE_AXE:90|&e&lMjolnir"
 ```
 ## Chat style. ✏️ **(🔰Since 0.4-BETA)**
-This style uses inventory to request the player to answer a question.
+This style uses chat to request the player to answer a question.
 
-Editing
+Available types are:
+### Static 💠
+This type selects a random question from the provided ones and requests the player to reply with one of the correct answers.\
+Example of static type captcha:
+```yaml
+Captchas: #You already have this, this is one for the whole captchas.yml file. Don't copy.
+  chat-static-identifier: #This is a unique id for this captcha. Can be anything (letters and dashes)
+    Enabled: true
+    Style: "CHAT"
+    Type: "STATIC"
+    Questions: #Add as many questions you want here.
+      bed-question: #You can use any identifier here, but needs to be unique per question.
+        Question:
+          - " "
+          - "  &7&oIn order to access our server. Reply the next question:"
+          - "               &e&lWhat color is a minecraft bed?"
+          - " "
+        Replies:
+        - "red"
+        - "white"
+      creeper-question: #You can use any identifier here, but needs to be unique.
+        Question:
+          - " "
+          - "  &7&oIn order to access our server. Reply the next question:"
+          - "       &e&lIt's a mob that explodes if you get too close."
+          - " "
+        Replies:
+        - "CREEPER"
+```
+### Math 💠
+This type selects a random math problem from the provided ones **(using the provided operation)** and requests the player to reply with one of the correct answers.
+> 🔢 Available operation: ADDITION, SUBTRACTION, MULTIPLICATION and DIVISION
+
+Example of math type captcha:
+```yaml
+Captchas: #You already have this, this is one for the whole captchas.yml file. Don't copy.
+  chat-math-identifier: #This is a unique id for this captcha. Can be anything (letters and dashes)
+    Enabled: true
+    Style: "CHAT"
+    Type: "MATH"
+    Questions: #Add as many questions you want here.
+      addition-question: #You can use any identifier here, but needs to be unique.
+        Operation: "ADDITION"
+        Question:
+          - " "
+          - "  &7&oIn order to access our server. Reply the next question:"
+          - "                 &e&lWhat's the result of: {OPERATION}?"
+          - " "
+      subtraction-question: #You can use any identifier here, but needs to be unique.
+        Operation: "SUBTRACTION"
+        Question:
+          - " "
+          - "  &7&oIn order to access our server. Reply the next question:"
+          - "                  &e&lWhat's the result of: {OPERATION}?"
+          - " "
+      multiplication-question: #You can use any identifier here, but needs to be unique.
+        Operation: "MULTIPLICATION"
+        Question:
+          - " "
+          - "  &7&oIn order to access our server. Reply the next question:"
+          - "                  &e&lWhat's the result of: {OPERATION}?"
+          - " "
+      division-question: #You can use any identifier here, but needs to be unique.
+        Operation: "DIVISION"
+        Question:
+          - " "
+          - "  &7&oIn order to access our server. Reply the next question:"
+          - "                  &e&lWhat's the result of: {OPERATION}?"
+          - " "
+```
+### Placeholder 💠
+This type selects a random question from the provided ones and requests the player to reply with one of the correct answers.
+> ⚠️ This type, allows using placeholders in `Replies` list. (Parsed when question is sent, not player input).
+
+Example of placeholder type captcha:
+```yaml
+Captchas: #You already have this, this is one for the whole captchas.yml file. Don't copy.
+  chat-placeholder-identifier: #This is a unique id for this captcha. Can be anything (letters and dashes)
+    Enabled: true
+    Style: "CHAT"
+    Type: "PLACEHOLDER"
+    Questions: #Add as many questions you want here.
+      name-question: #You can use any identifier here, but needs to be unique.
+        Question:
+          - " "
+          - "  &7&oIn order to access our server. Follow instructions:"
+          - "               &e&lType your player name 3 times."
+          - " "
+        Replies: #Any of these options are allowed as correct answer.
+          - "%player_name% %player_name% %player_name%" #This will require player to type: AlonsoAliaga AlonsoAliaga AlonsoAliaga
+          - "%player_name%%player_name%%player_name%" #This will require player to type: AlonsoAliagaAlonsoAliagaAlonsoAliaga
+      hard-name-question: #You can use any identifier here, but needs to be unique.
+        Question:
+          - " "
+          - "  &7&oIn order to access our server. Follow instructions:"
+          - "      &e&lType your player name 2 times and number 7."
+          - " "
+        Replies:
+          - "%player_name% %player_name% 7" #This will require player to type: AlonsoAliaga AlonsoAliaga 7
+          - "%player_name%%player_name%7" #This will require player to type: AlonsoAliagaAlonsoAliaga7
+```
+### Unscramble 💠
+
+
+
+
+
+
