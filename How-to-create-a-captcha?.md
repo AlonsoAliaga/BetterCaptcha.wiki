@@ -908,7 +908,7 @@ Captchas: #You already have this, this is one for the whole captchas.yml file. D
           - "e=yellow"
           - "f=white"
           - "0=black"
-          - "1=dark blue, navy"
+          - "1=dark blue,navy"
           - "2=dark green"
           - "3=dark aqua,teal"
           - "4=dark red,maroon"
