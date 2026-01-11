@@ -850,31 +850,77 @@ Captchas: #You already have this, this is one for the whole captchas.yml file. D
 ```
 ### Complete math 💠
 This type selects a random question from the provided ones and requests the player to reply with one of the correct answers.
-> ⚠️ This type selects numbers two random number and requests the player to type the correct symbol.
+> ⚠️ This type shows a math problem that needs to be completed.
 
-**How it works?**
-1) Plugin selects two random numbers.
-2) Plugin tells the player the statement.
-3) Plugin requests the player the correct symbol.
+**Selected equation:** `56 - 25 = __`\
+**Correct answer:** `31`
 
-**Selected numbers:** `56 __ 25`\
-**Correct answer:** `>`
+**Selected equation:** `35 / __ = 5`\
+**Correct answer:** `7`
 
-**Selected numbers:** `87 __ 87`\
-**Correct answer:** `=`
-
-Example of number comparison type captcha:
+Example of complete math type captcha:
 ```yaml
 Captchas: #You already have this, this is one for the whole captchas.yml file. Don't copy.
-  chat-number-comparison-identifier: #This is a unique id for this captcha. Can be anything (letters and dashes)
+  chat-complete-math-identifier: #This is a unique id for this captcha. Can be anything (letters and dashes)
     Enabled: true
     Style: "CHAT"
     Type: "COMPLETE_MATH"
     Questions: #Add as many questions you want here.
-      sequence-question: #You can use any identifier here, but needs to be unique.
+      equation-question: #You can use any identifier here, but needs to be unique.
+        Operations:
+          - "+"
+          - "-"
+          - "x"
+          - "/"
         Question:
           - " "
-          - "  &7&oIn order to access our server. Complete the comparison"
-          - "       &7&owith greater than, lower than or equal symbol:"
+          - "  &7&oIn order to access our server. Complete the missing"
+          - "               &7&ovalue in the next equation:"
           - " "
+          - "                  &e&l{EQUATION}"
+          - " "
+```
+### Identify color 💠
+This type selects a random question from the provided ones and requests the player to reply with one of the correct answers.
+> ⚠️ This type shows a text and requires the player to type which color is used.
 
+**Text:** `&6&lGreen`\
+**Correct answer:** `gold`
+
+**Selected equation:** `&9&lRed`\
+**Correct answer:** `blue`
+
+Example of idenfity color type captcha:
+```yaml
+Captchas: #You already have this, this is one for the whole captchas.yml file. Don't copy.
+  chat-idenfity-color-identifier: #This is a unique id for this captcha. Can be anything (letters and dashes)
+    Enabled: true
+    Style: "CHAT"
+    Type: "IDENTIFY_COLOR"
+    Questions: #Add as many questions you want here.
+      color-question: #You can use any identifier here, but needs to be unique.
+        Time: 10
+        Colors:
+          - "a=lime,green,light green,bright green"
+          - "b=aqua,light blue"
+          - "c=red"
+          - "d=pink"
+          - "e=yellow"
+          - "f=white"
+          - "0=black"
+          - "1=dark blue, navy"
+          - "2=dark green"
+          - "3=dark aqua,teal"
+          - "4=dark red,maroon"
+          - "5=purple"
+          - "6=orange,gold,golden"
+          - "7=grey,silver,light grey,gray,light gray"
+          - "8=dark grey,grey,gray,dark gray"
+          - "9=indigo,blue"
+        Question:
+          - " "
+          - "  &7&oIn order to access our server. Type the color of text:"
+          - " "
+          - "                        &{COLOR}&l{COLOR_NAME}"
+          - " "
+```
