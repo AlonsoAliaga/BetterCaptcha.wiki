@@ -651,4 +651,68 @@ Captchas: #You already have this, this is one for the whole captchas.yml file. D
           - " "
 ```
 
+### Select number 💠
+This type selects a random question from the provided ones and requests the player to reply with one of the correct answers.
+> ⚠️ This type creates a sequence of random numbers and requests the correct answer based on the number type required.
 
+> 🔢 Available `Number-type` are: HIGHEST, LOWEST, EVEN and ODD
+
+**How it works?**
+1) Plugin creates a random sequence of numbers.
+2) Plugin selects the correct answer based on the number type.
+3) Plugin tells the player the sequence and what to search.
+4) Plugin requests the player the correct answer.
+
+**Selected number type** HIGHEST\
+**Numbers:** 12, 56, 25, 34, 5\
+**Correct answer:** `56`
+
+**Selected number type** EVEN\
+**Numbers:** 23, 55, 13, 38, 3\
+**Correct answer:** `38`
+
+Example of select number type captcha:
+```yaml
+Captchas: #You already have this, this is one for the whole captchas.yml file. Don't copy.
+  chat-select-number-identifier: #This is a unique id for this captcha. Can be anything (letters and dashes)
+    Enabled: true
+    Style: "CHAT"
+    Type: "SELECT_NUMBER"
+    Questions: #Add as many questions you want here.
+      highest-question: #You can use any identifier here, but needs to be unique.
+        Number-type: "HIGHEST" #Allowed HIGHEST,LOWEST,EVEN,ODD
+        Question:
+          - " "
+          - "  &7&oIn order to access our server. Type the highest number"
+          - "            &7&oin the following sequence:"
+          - " "
+          - "                &e&l{SEQUENCE}"
+          - " "
+      lowest-question: #You can use any identifier here, but needs to be unique.
+        Number-type: "LOWEST" #Allowed HIGHEST,LOWEST,EVEN,ODD
+        Question:
+          - " "
+          - "  &7&oIn order to access our server. Type the lowest number"
+          - "            &7&oin the following sequence:"
+          - " "
+          - "                &e&l{SEQUENCE}"
+          - " "
+      even-question: #You can use any identifier here, but needs to be unique.
+        Number-type: "EVEN" #Allowed HIGHEST,LOWEST,EVEN,ODD
+        Question:
+          - " "
+          - "  &7&oIn order to access our server. Type the even number"
+          - "            &7&oin the following sequence:"
+          - " "
+          - "                &e&l{SEQUENCE}"
+          - " "
+      odd-question: #You can use any identifier here, but needs to be unique.
+        Number-type: "ODD" #Allowed HIGHEST,LOWEST,EVEN,ODD
+        Question:
+          - " "
+          - "  &7&oIn order to access our server. Type the odd number"
+          - "            &7&oin the following sequence:"
+          - " "
+          - "                &e&l{SEQUENCE}"
+          - " "
+```
