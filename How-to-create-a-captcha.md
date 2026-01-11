@@ -1,12 +1,14 @@
-Creating a captcha is easy.
-> :warning: The default configuration comes with a lot of examples ready to be used!\
-⛔ Delete captchas.yml file to regenerate the file full of examples!
+Creating a captcha is really simple.
 
-Available styles:
-- INVENTORY
-- CHAT
+There are two available styles you can use:
+- **INVENTORY:** Inventory related captchas.
+- **CHAT:** Chat/text related captchas.
 
-Both styles will be explained in the detail below.
+Both styles will be explained in detail below.
+
+> [!TIP]
+> The default configuration comes with a lot of examples ready to be used!\
+> Delete captchas.yml file to regenerate the file full of examples!
 
 ## Inventory style. 🖼️
 This style uses inventory to request the player to click a specific item.
@@ -82,7 +84,9 @@ Captchas: #You already have this, this is one for the whole captchas.yml file. D
 ### Better heads 💠
 This type selects specified amount of items from the `Items` section as to display.\
 The specified item in `Selected` option is selected as correct item. The player is requested to click it.
-> :warning: This type requires [BetterHeads](https://alonsoaliaga.com/BetterHeads) to be installed.
+
+> [!WARNING]
+> This type requires [BetterHeads](https://alonsoaliaga.com/BetterHeads) to be installed.
 
 Example of better heads type captcha:
 ```yaml
@@ -95,22 +99,22 @@ Captchas: #You already have this, this is one for the whole captchas.yml file. D
     #Amount of heads that will be displayed in total. One will be selected as correct item.
     Amount: 15
 ```
-### ⚠️ IMPORTANT
-All types above **(except BETTER_HEADS)**, supports certain item types.
+> [!IMPORTANT]
+> All types above **(except BETTER_HEADS)**, supports certain item types.\
 > :gem: **You can use them all in one captcha.**
-
-The next example describes all options available:
-```yaml
-    Items:
-    #For custom texture head you can use "CUSTOM_HEAD|<base64>|Display name"
-    - "CUSTOM_HEAD|ewogICJ0aW1lc3RhbXAiIDogMTU5NDQ0NjkyMDI5NiwKICAicHJvZmlsZUlkIiA6ICJlMWMxYTE5NDdlODY0MTRmODZiYjQyZDgyYTIxY2ZiOCIsCiAgInByb2ZpbGVOYW1lIiA6ICJBbG9uc29BbGlhZ2EiLAogICJ0ZXh0dXJlcyIgOiB7CiAgICAiU0tJTiIgOiB7CiAgICAgICJ1cmwiIDogImh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMTY4YWE3NGNjODg1NzgwNjBkMGZlM2JkOTA4YjM0ZjY5ZjEyZTA3ZjFmODljNWRkYzE1ZTZiZjYwZjA0Y2NjNiIKICAgIH0KICB9Cn0=|&ePlugin developer"
-    #For heads from BetterHeads plugin, you can use "BETTER_HEADS|<head-id>"
-    - "BETTER_HEADS|21255"
-    #For certain items, you can specify the damage/durability, format is "MATERIAL:DAMAGE|Display name"
-    - "DIAMOND_SWORD:200|&6&lGod sword"
-    - "NETHERITE_HELMET:190|&5&lDivine helmet"
-    - "NETHERITE_AXE:90|&e&lMjolnir"
-```
+> 
+> The next example describes all options available:
+> ```yaml
+>     Items:
+>     #For custom texture head you can use "CUSTOM_HEAD|<base64>|Display name"
+>     - "CUSTOM_HEAD|ewogICJ0aW1lc3RhbXAiIDogMTU5NDQ0NjkyMDI5NiwKICAicHJvZmlsZUlkIiA6ICJlMWMxYTE5NDdlODY0MTRmODZiYjQyZDgyYTIxY2ZiOCIsCiAgInByb2ZpbGVOYW1lIiA6ICJBbG9uc29BbGlhZ2EiLAogICJ0ZXh0dXJlcyIgOiB7CiAgICAiU0tJTiIgOiB7CiAgICAgICJ1cmwiIDogImh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMTY4YWE3NGNjODg1NzgwNjBkMGZlM2JkOTA4YjM0ZjY5ZjEyZTA3ZjFmODljNWRkYzE1ZTZiZjYwZjA0Y2NjNiIKICAgIH0KICB9Cn0=|&ePlugin developer"
+>     #For heads from BetterHeads plugin, you can use "BETTER_HEADS|<head-id>"
+>     - "BETTER_HEADS|21255"
+>     #For certain items, you can specify the damage/durability, format is "MATERIAL:DAMAGE|Display name"
+>     - "DIAMOND_SWORD:200|&6&lGod sword"
+>     - "NETHERITE_HELMET:190|&5&lDivine helmet"
+>     - "NETHERITE_AXE:90|&e&lMjolnir"
+> ```
 ## Chat style. ✏️ **(🔰Since 0.4-BETA)**
 This style uses chat to request the player to answer a question.
 
@@ -145,6 +149,7 @@ Captchas: #You already have this, this is one for the whole captchas.yml file. D
 ```
 ### Math 💠
 This type selects a random math problem from the provided ones **(using the provided operation)** and requests the player to reply with one of the correct answers.
+> [!NOTE]
 > 🔢 Available operation: ADDITION, SUBTRACTION, MULTIPLICATION and DIVISION
 
 Example of math type captcha:
@@ -186,6 +191,7 @@ Captchas: #You already have this, this is one for the whole captchas.yml file. D
 ```
 ### Placeholder 💠
 This type selects a random question from the provided ones and requests the player to reply with one of the correct answers.
+> [!NOTE]
 > ⚠️ This type, allows using placeholders in `Replies` list. (Parsed when question is sent, not player input).
 
 Example of placeholder type captcha:
@@ -217,6 +223,7 @@ Captchas: #You already have this, this is one for the whole captchas.yml file. D
 ```
 ### Unscramble 💠
 This type selects a random question from the provided ones and requests the player to reply with one of the correct answers.
+> [!NOTE]
 > ⚠️ This type scrambles one of the provided words and requests player to unscramble it.
 
 Example of unscramble type captcha:
@@ -259,6 +266,7 @@ Captchas: #You already have this, this is one for the whole captchas.yml file. D
 ```
 ### Sequence 💠
 This type selects a random question from the provided ones and requests the player to reply with one of the correct answers.
+> [!NOTE]
 > ⚠️ This type creates a sequence with the provided operations.
 
 **How it works?**
@@ -303,6 +311,7 @@ Captchas: #You already have this, this is one for the whole captchas.yml file. D
 ```
 ### Reverse message 💠
 This type selects a random question from the provided ones and requests the player to reply with one of the correct answers.
+> [!NOTE]
 > ⚠️ This type creates a string that is the reversed version of a string.
 
 **How it works?**
@@ -356,6 +365,7 @@ Captchas: #You already have this, this is one for the whole captchas.yml file. D
 ```
 ### Count length 💠
 This type selects a random question from the provided ones and requests the player to reply with one of the correct answers.
+> [!NOTE]
 > ⚠️ This type creates selects a string and request the player to count it.
 
 **How it works?**
@@ -409,6 +419,7 @@ Captchas: #You already have this, this is one for the whole captchas.yml file. D
 ```
 ### Order numbers 💠
 This type selects a random question from the provided ones and requests the player to reply with one of the correct answers.
+> [!NOTE]
 > ⚠️ This type creates a sequence of random numbers that needs to be ordered by player.
 
 **How it works?**
@@ -450,6 +461,7 @@ Captchas: #You already have this, this is one for the whole captchas.yml file. D
 ```
 ### Order letters 💠
 This type selects a random question from the provided ones and requests the player to reply with one of the correct answers.
+> [!NOTE]
 > ⚠️ This type creates a sequence of random letters that needs to be ordered by player from A to Z or Z to A.
 
 **How it works?**
@@ -492,6 +504,7 @@ Captchas: #You already have this, this is one for the whole captchas.yml file. D
 ```
 ### Match pattern 💠
 This type selects a random question from the provided ones and requests the player to reply with one of the correct answers.
+> [!NOTE]
 > ⚠️ This type creates a random pattern with the provided characters for the player to guess.
 
 **How it works?**
@@ -557,6 +570,7 @@ Captchas: #You already have this, this is one for the whole captchas.yml file. D
 ```
 ### Sum digits 💠
 This type selects a random question from the provided ones and requests the player to reply with one of the correct answers.
+> [!NOTE]
 > ⚠️ This type creates a random sequence of numbers and request the sum of all digits. (Digits, NOT numbers)
 
 **How it works?**
@@ -592,6 +606,7 @@ Captchas: #You already have this, this is one for the whole captchas.yml file. D
 ```
 ### Count letters 💠
 This type selects a random question from the provided ones and requests the player to reply with one of the correct answers.
+> [!NOTE]
 > ⚠️ This type selects a random word from the ones provided and request the amount of times a letter is repeated.
 
 **How it works?**
@@ -652,6 +667,7 @@ Captchas: #You already have this, this is one for the whole captchas.yml file. D
 ```
 ### Select number 💠
 This type selects a random question from the provided ones and requests the player to reply with one of the correct answers.
+> [!NOTE]
 > ⚠️ This type creates a sequence of random numbers and requests the correct answer based on the number type required.
 
 > 🔢 Available `Number-type` are: HIGHEST, LOWEST, EVEN and ODD
@@ -717,6 +733,7 @@ Captchas: #You already have this, this is one for the whole captchas.yml file. D
 ```
 ### Type without 💠
 This type selects a random question from the provided ones and requests the player to reply with one of the correct answers.
+> [!NOTE]
 > ⚠️ This type selects a random string from the ones provided and requests the player to type it again but removing a letter.
 
 **How it works?**
@@ -776,6 +793,7 @@ Captchas: #You already have this, this is one for the whole captchas.yml file. D
 ```
 ### Type numbers 💠
 This type selects a random question from the provided ones and requests the player to reply with one of the correct answers.
+> [!NOTE]
 > ⚠️ This type selects numbers (names) to make a sequence and requests the player to type them as numbers.
 
 **How it works?**
@@ -818,6 +836,7 @@ Captchas: #You already have this, this is one for the whole captchas.yml file. D
 ```
 ### Number comparison 💠
 This type selects a random question from the provided ones and requests the player to reply with one of the correct answers.
+> [!NOTE]
 > ⚠️ This type selects numbers two random number and requests the player to type the correct symbol.
 
 **How it works?**
@@ -850,6 +869,7 @@ Captchas: #You already have this, this is one for the whole captchas.yml file. D
 ```
 ### Complete math 💠
 This type selects a random question from the provided ones and requests the player to reply with one of the correct answers.
+> [!NOTE]
 > ⚠️ This type shows a math problem that needs to be completed.
 
 **Selected equation:** `56 - 25 = __`\
@@ -882,6 +902,7 @@ Captchas: #You already have this, this is one for the whole captchas.yml file. D
 ```
 ### Identify color 💠
 This type selects a random question from the provided ones and requests the player to reply with one of the correct answers.
+> [!NOTE]
 > ⚠️ This type shows a text and requires the player to type which color is used.
 
 **Text:** `&6&lGreen`\
