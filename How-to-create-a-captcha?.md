@@ -95,7 +95,22 @@ Captchas: #You already have this, this is one for the whole captchas.yml file. D
     #Amount of heads that will be displayed in total. One will be selected as correct item.
     Amount: 15
 ```
+### ⚠️ IMPORTANT
+All types above **(except BETTER_HEADS)**, supports certain item types.
+> :gem: **You can use them all in one captcha.**
 
+The next example describes all options available:
+```yaml
+    Items:
+    #For custom texture head you can use "CUSTOM_HEAD|<base64>|Display name"
+    - "CUSTOM_HEAD|ewogICJ0aW1lc3RhbXAiIDogMTU5NDQ0NjkyMDI5NiwKICAicHJvZmlsZUlkIiA6ICJlMWMxYTE5NDdlODY0MTRmODZiYjQyZDgyYTIxY2ZiOCIsCiAgInByb2ZpbGVOYW1lIiA6ICJBbG9uc29BbGlhZ2EiLAogICJ0ZXh0dXJlcyIgOiB7CiAgICAiU0tJTiIgOiB7CiAgICAgICJ1cmwiIDogImh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMTY4YWE3NGNjODg1NzgwNjBkMGZlM2JkOTA4YjM0ZjY5ZjEyZTA3ZjFmODljNWRkYzE1ZTZiZjYwZjA0Y2NjNiIKICAgIH0KICB9Cn0=|&ePlugin developer"
+    #For heads from BetterHeads plugin, you can use "BETTER_HEADS|<head-id>"
+    - "BETTER_HEADS|21255"
+    #For certain items, you can specify the damage/durability, format is "MATERIAL:DAMAGE|Display name"
+    - "DIAMOND_SWORD:200|&6&lGod sword"
+    - "NETHERITE_HELMET:190|&5&lDivine helmet"
+    - "NETHERITE_AXE:90|&e&lMjolnir"
+```
 ## Chat style. ✏️ **(🔰Since 0.4-BETA)**
 This style uses inventory to request the player to answer a question.
 
