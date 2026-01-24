@@ -1,3 +1,10 @@
+> [!IMPORTANT]
+> Test our new captcha generator powered by Gemini using AI 💡\
+> ➡️➡️➡️ [https://alonsoaliaga.com/BetterCaptcha-Generator](https://alonsoaliaga.com/BetterCaptcha-Generator) ⬅️⬅️⬅️\
+> It has been trained by our Team to be able to give you a working captcha configuration for your server!
+> 
+> _⚠️ Make sure you test the result in your test server. Don't add it to your server without testing._
+
 Creating a captcha is really simple.
 
 There are two available styles you can use:
